@@ -29,10 +29,10 @@ function Contact() {
       const data = await response.json();
 
       if (response.ok) {
-        toast.success("Email Sent Successfully!");
+        toast.success("Email Sent Successfully..");
         setFormData({ name: "", email: "", message: "" });
       } else {
-        toast.error(data.error || "Failed to send email.");
+        toast.error(data.error || "Failed to send email !!");
       }
     } catch (error) {
       toast.error("Something went wrong.");

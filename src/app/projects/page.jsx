@@ -20,31 +20,49 @@ function Projects() {
       >
         {moreProjects.map((project, idx) => (
           <motion.div
-            className="border-[0.5px] border-gray-400 rounded-xl p-0.5 hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50 overflow-hidden"
+            className="border-[0.5px] border-gray-400 rounded-xl p-0.5 hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50 overflow-hidden flex flex-col h-full"
             key={idx}
             whileInView={{ scale: 1.05 }}
           >
-            <div className="overflow-hidden rounded-lg">
+            {/* Consistent Image Height */}
+            <div className="relative aspect-video overflow-hidden rounded-lg">
               <Image
                 src={project.image}
                 alt={project.title}
-                className="hover:scale-105 duration-200"
-                width={800}
-                height={600}
+                className="hover:scale-105 duration-200 object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
               />
             </div>
 
-            <div className="p-4">
-              <div className="flex justify-between">
+            <div className="p-4 flex flex-col flex-grow">
+              <div className="flex justify-between items-center mb-2">
                 <h3 className="text-black dark:text-white text-xl font-semibold font-Ovo">
                   {project.title}
                 </h3>
-                <div className="flex  gap-x-2">
-                  <a href={project.githubUrl} target="_blank"><Github /></a>
-                  <a href={project.prodUrl} target="_blank"><ExternalLink /></a>
+                <div className="flex gap-x-3 text-gray-600 dark:text-gray-300">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      className="hover:text-black dark:hover:text-white transition-colors"
+                    >
+                      <Github size={20} />
+                    </a>
+                  )}
+                  {project.prodUrl && (
+                    <a
+                      href={project.prodUrl}
+                      target="_blank"
+                      className="hover:text-black dark:hover:text-white transition-colors"
+                    >
+                      <ExternalLink size={20} />
+                    </a>
+                  )}
                 </div>
               </div>
-              <p className="text-gray-700 dark:text-gray-300 text-sm">
+
+              <p className="text-gray-700 dark:text-gray-300 text-sm line-clamp-2">
                 {project.description}
               </p>
 
@@ -59,13 +77,18 @@ function Projects() {
                 ))}
               </div>
 
-              <div className="mt-4">
-                <ul className="list-disc list-inside text-sm text-gray-700 dark:text-gray-300">
-                  {project.feats.map((feat, idx) => (
-                    <li key={idx}>{feat}</li>
-                  ))}
-                </ul>
-              </div>
+              {/* Safety check for feats to prevent mapping error */}
+              {(project.feats || []).length > 0 && (
+                <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">
+                  <ul className="list-disc list-inside text-sm text-gray-700 dark:text-gray-300">
+                    {project.feats.map((feat, idx) => (
+                      <li key={idx} className="truncate">
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </motion.div>
         ))}

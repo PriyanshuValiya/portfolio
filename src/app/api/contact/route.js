@@ -1,4 +1,6 @@
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request) {
   try {
@@ -11,51 +13,31 @@ export async function POST(request) {
         {
           status: 400,
           headers: { "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail", 
-      auth: {
-        user: process.env.EMAIL_USER, 
-        pass: process.env.EMAIL_PASS, 
-      },
+    await resend.emails.send({
+      from: "Contact from Portfolio <contact@notifications.priyanshuvaliya.dev>",
+      to: process.env.MY_EMAIL,
+      replyTo: email,
+      subject: `Portfolio Contact from ${name}`,
+      text: `You have received a new message from:\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
     });
 
-    // Email details
-    const mailOptions = {
-      from: email,
-      to: process.env.EMAIL_USER, 
-      subject: `Contact Form Portfolio from ${name}`,
-      text: `You have received a new message from:
-      
-      Name: ${name}
-      Email: ${email}
-      
-      Message: 
-      ${message}
-      `,
-    };
-
-    await transporter.sendMail(mailOptions);
-
     return new Response(
-      JSON.stringify({ success: true, message: "Email sent successfully!" }),
+      JSON.stringify({ success: true, message: "Email sent successfully.." }),
       {
         status: 200,
         headers: { "Content-Type": "application/json" },
-      }
+      },
     );
   } catch (error) {
     console.error("Email sending failed:", error);
 
-    return new Response(
-      JSON.stringify({ error: "Failed to send email" }),
-      {
-        status: 500,
-        headers: { "Content-Type": "application/json" },
-      }
-    );
+    return new Response(JSON.stringify({ error: "Failed to send email" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 }

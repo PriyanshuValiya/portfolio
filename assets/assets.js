@@ -38,6 +38,10 @@ import shopcart from "./shopcart.png";
 import weather from "./weather.png";
 import shopdeal from "./shopdeal.png";
 import figma from "./figma.png";
+import coderat from "./coderat.png";
+import vercel from "./vercel.png";
+import aws_clf from "./aws-clf.png";
+import aws_saa from "./aws-saa.png";
 
 export const assets = {
   code_icon,
@@ -79,7 +83,11 @@ export const assets = {
   shopcart,
   weather,
   shopdeal,
-  figma
+  figma,
+  coderat,
+  vercel,
+  aws_clf,
+  aws_saa
 };
 
 export const workData = [
@@ -136,13 +144,13 @@ export const serviceData = [
 
 export const infoList = [
   {
-    icon: assets.code_icon,
+    icon: assets.edu_icon,
     iconDark: assets.code_icon_dark,
-    title: "Projects",
-    description: "Built more than 17 projects",
+    title: "College",
+    description: "Charusat University",
   },
   {
-    icon: assets.edu_icon,
+    icon: assets.code_icon,
     iconDark: assets.edu_icon_dark,
     title: "Education",
     description: "B.Tech in Computer Science Engineering",
@@ -157,30 +165,101 @@ export const infoList = [
 
 export const projects = [
   {
-    title: "CodeHire",
-    description: "AI-Powered mock interview taker plateform",
-    image: assets.code_hire_tech,
-    tech: ["Next.js", "Node", "Express", "MongoDB"],
-    prodUrl: "https://code-hire.priyanshuvaliya.me",
+    title: "CodeRat",
+    description:
+      "AI-powered GitHub pull request reviewer with RAG-based code analysis, AST-level parsing, and automated review workflows — reducing manual review time by 60%.",
+    image: assets.coderat,
+    alt: "CodeRat",
+    tech: [
+      "Next.js",
+      "PostgreSQL",
+      "Prisma",
+      "Inngest",
+      "Pinecone",
+      "Docker",
+      "AWS EC2",
+      "Nginx",
+    ],
+    githubUrl: "https://github.com/PriyanshuValiya/AICodeReview",
+    prodUrl: "https://coderat.priyanshuvaliya.dev",
   },
   {
-    title: "v0-clone",
-    description: "AI based online website generator",
-    image: assets.v0_clone,
-    tech: ["Next.js", "Supabase", "Tailwind", "Gemini API"],
-    prodUrl: "https://v0-clone-azure.vercel.app",
+    title: "Vercel Clone",
+    description:
+      "Self-hosted cloud-native CI/CD deployment platform on AWS supporting one-click GitHub deployments — cutting setup time from 30 minutes to under 2 minutes.",
+    image: assets.vercel,
+    alt: "Vercel",
+    tech: [
+      "Node.js",
+      "Express.js",
+      "Next.js",
+      "AWS EC2",
+      "Amazon S3",
+      "Docker",
+      "GitHub Webhooks",
+    ],
+    githubUrl: "https://github.com/PriyanshuValiya/vercel",
+    prodUrl: "https://www.vercel.priyanshuvaliya.dev",
   },
   {
-    title: "Lesson Planning",
-    description: "College's exam planner portal",
+    title: "Lesson Planning Portal",
+    description:
+      "Role-based lesson planning portal serving 100+ faculty members, with dashboards across 3 user roles and end-to-end automation of semester-wise unit and CIE planning — reducing manual effort by 40%.",
     image: assets.lesson_portal,
-    tech: ["Next.js", "Node", "Supabase", "Typescript"],
-    prodUrl:
-      "https://github.com/PriyanshuValiya/lesson-planning-application-v1",
+    alt: "Lesson Planning Portal",
+    tech: ["React.js", "Node.js", "MySQL", "RBAC"],
+    githubUrl: "https://github.com/PriyanshuValiya/lesson-planning-application",
   },
 ];
 
 export const moreProjects = [
+    {
+    title: "CodeRat",
+    description:
+      "AI-powered GitHub pull request reviewer with RAG-based code analysis, AST-level parsing, and automated review workflows — reducing manual review time by 60%.",
+    image: assets.coderat,
+    alt: "CodeRat",
+    tech: [
+      "Next.js",
+      "PostgreSQL",
+      "Prisma",
+      "Inngest",
+      "Pinecone",
+      "Docker",
+      "AWS EC2",
+      "Nginx",
+    ],
+    githubUrl: "https://github.com/PriyanshuValiya/AICodeReview",
+    prodUrl: "https://coderat.priyanshuvaliya.dev",
+  },
+  {
+    title: "Vercel Clone",
+    description:
+      "Self-hosted cloud-native CI/CD deployment platform on AWS supporting one-click GitHub deployments — cutting setup time from 30 minutes to under 2 minutes.",
+    image: assets.vercel,
+    alt: "Vercel",
+    tech: [
+      "Node.js",
+      "Express.js",
+      "Next.js",
+      "AWS EC2",
+      "Amazon S3",
+      "Docker",
+      "GitHub Webhooks",
+    ],
+    githubUrl: "https://github.com/PriyanshuValiya/vercel",
+    prodUrl: "https://www.vercel.priyanshuvaliya.dev",
+  },
+  {
+    title: "Lesson Planning Portal",
+    description:
+      "Role-based lesson planning portal serving 100+ faculty members, with dashboards across 3 user roles and end-to-end automation of semester-wise unit and CIE planning — reducing manual effort by 40%.",
+    image: assets.lesson_portal,
+    alt: "Lesson Planning Portal",
+    tech: ["React.js", "Node.js", "MySQL", "RBAC"],
+    githubUrl:
+      "https://github.com/PriyanshuValiya/lesson-planning-application",
+  },
   {
     title: "CodeHire",
     description: "AI-Powered mock interview taker plateform",
@@ -205,20 +284,6 @@ export const moreProjects = [
       "AI-Powered static website generator",
       "Chat based website editor",
       "Includes PayPal api for subscriptions",
-    ],
-  },
-  {
-    title: "Lesson Planning",
-    description: "College's exam planner portal",
-    image: assets.lesson_portal,
-    tech: ["Next.js", "Node", "Supabase", "Typescript"],
-    prodUrl: "",
-    githubUrl:
-      "https://github.com/PriyanshuValiya/lesson-planning-application-v1",
-    feats: [
-      "Efficiently manages the entire college's faculty and exam data",
-      "Upcoming exams and lesson planning management system",
-      "Currently in live production and actively used by the college",
     ],
   },
   {
@@ -267,33 +332,11 @@ export const moreProjects = [
     image: assets.weather,
     tech: ["HTML", "CSS", "JavaScript", "Chart.js", "OpenWeather"],
     prodUrl: "https://clubgamma.github.io/Weather-Web-App-2024",
-    githubUrl:
-      "https://github.com/clubgamma/Weather-Web-App-2024",
+    githubUrl: "https://github.com/clubgamma/Weather-Web-App-2024",
     feats: [
       "Daily Weather, Air Quality, Gas Quality",
       "1-Week Forecast Graph",
       "World Global Warming Map",
     ],
-  },
-  {
-    title: "ShopDeal",
-    description: "Basic E-Commerce Website",
-    image: assets.shopdeal,
-    tech: ["HTML", "CSS"],
-    prodUrl: "https://shop-deal.vercel.app",
-    githubUrl:
-      "https://github.com/PriyanshuValiya/ShopDeal",
-    feats: [],
-  },
-  {
-    title: "Pizza Hut",
-    description: "Food Ordering Website",
-    image: assets.figma,
-    tech: ["Figma"],
-    prodUrl:
-      "https://www.figma.com/proto/M89FIqF8TtPFMIfi00ddMN/Pizza-Hut?node-id=3-7",
-    githubUrl:
-      "https://www.figma.com/proto/M89FIqF8TtPFMIfi00ddMN/Pizza-Hut?node-id=3-7",
-    feats: [],
-  },
+  }
 ];

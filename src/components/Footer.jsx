@@ -30,7 +30,7 @@ function Footer() {
           </li>
           <li>
             <a
-              href="https://www.linkedin.com/in/priyanshu-valiya19012006"
+              href="https://www.linkedin.com/in/priyanshu-valiya"
               target="_blank"
             >
               Linkedin

@@ -2,12 +2,16 @@
 
 import React from "react";
 import Image from "next/image";
-import { useTheme } from "../context/theme";
 import * as motion from "motion/react-client";
 import { assets } from "../../assets/assets";
 
 function Contribution() {
-  const { theme, toggleTheme } = useTheme();
+  const certificates = [
+    { src: assets.aws_saa, alt: "AWS Certified Solutions Architect - Associate" },
+    { src: assets.aws_clf, alt: "AWS Certified Cloud Practitioner" },
+    { src: assets.gssoc, alt: "GirlScript Summer of Code" },
+    { src: assets.lesson_appreciation, alt: "Lesson Planning Portal Appreciation" },
+  ];
 
   return (
     <motion.div
@@ -22,7 +26,7 @@ function Contribution() {
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.5 }}
       >
-        Wall of frame
+        Wall of Fame
       </motion.h4>
       <motion.h2
         className="text-center text-5xl font-Ovo"
@@ -34,37 +38,27 @@ function Contribution() {
       </motion.h2>
 
       <motion.div
-        className="grid grid-cols-auto gap-6 my-10 mt-10"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10 mb-20"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.9 }}
       >
-        <div className="flex justify-around flex-wrap gap-5 mb-20">
+        {certificates.map((cert, idx) => (
           <motion.div
-            className="border border-gray-300 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-black dark:hover:bg-darkHover dark:hover:shadow-white"
-            whileHover={{ scale: 1.05 }}
+            key={idx}
+            className="border border-gray-300 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-black dark:hover:bg-darkHover dark:hover:shadow-white overflow-hidden"
+            whileHover={{ scale: 1.03 }}
           >
-            <Image
-              src={assets.lesson_appreciation}
-              alt="lesson_appreciation"
-              width="300"
-              height="200"
-              className="rounded-xl"
-            />
+            <div className="relative w-full aspect-[4/3]">
+              <Image
+                src={cert.src}
+                alt={cert.alt}
+                fill
+                className="object-cover rounded-xl"
+              />
+            </div>
           </motion.div>
-          <motion.div
-            className="border border-gray-300 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-black dark:hover:bg-darkHover dark:hover:shadow-white"
-            whileHover={{ scale: 1.05 }}
-          >
-            <Image
-              src={assets.gssoc}
-              alt="lesson_appreciation"
-              width="420"
-              height="372"
-              className="rounded-xl"
-            />
-          </motion.div>
-        </div>
+        ))}
       </motion.div>
     </motion.div>
   );

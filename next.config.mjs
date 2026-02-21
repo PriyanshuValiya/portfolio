@@ -10,7 +10,9 @@ const nextConfig = {
       "cdn3d.iconscout.com",
       "w7.pngwing.com",
       "gimgs2.nohat.cc",
-      "encrypted-tbn0.gstatic.com"
+      "encrypted-tbn0.gstatic.com",
+      "avatars.githubusercontent.com",
+      "images.icon-icons.com"
     ],
   },
 };

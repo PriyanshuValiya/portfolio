@@ -43,7 +43,7 @@ function Header() {
         transition={{ duration: 0.8, delay: 0.5 }}
         className="text-4xl sm:text-6xl lg:text-[66px] font-Ovo"
       >
-        Full Stack Web Developer based in India
+        AI & Cloud Native Software Developer
       </motion.h1>
 
       <motion.p
@@ -52,8 +52,10 @@ function Header() {
         transition={{ duration: 0.6, delay: 0.7 }}
         className="max-w-2xl mx-auto text-lg md:text-xl font-Ovo"
       >
-        I am a fresher full stack developer from India. I am a fresher full
-        stack developer from India
+        Production-grade, AI-powered systems on cloud-native infrastructure -
+        RAG architect, microservices on 2x
+        Certified AWS. Passionate about turning complex ideas into scalable
+        products.
       </motion.p>
 
       <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
@@ -61,10 +63,12 @@ function Header() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 1 }}
-          href="#contact"
+          href="https://github.com/PriyanshuValiya"
+          target="_blank"
+          rel="noopener noreferrer"
           className="px-10 py-3 border border-white rounded-full bg-black text-white flex items-center gap-2 text-lg dark:bg-transparent"
         >
-          Github
+          GitHub
           <Image
             src={assets.right_arrow_white}
             alt="right_arrow"
@@ -73,7 +77,6 @@ function Header() {
             height={16}
           />
         </motion.a>
-        <a  download href="http://"></a>
         <motion.a
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
@@ -85,7 +88,7 @@ function Header() {
           Resume
           <Image
             src={assets.download_icon}
-            alt="right_arrow"
+            alt="download"
             className="w-4"
             width={16}
             height={16}

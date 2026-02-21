@@ -16,7 +16,6 @@ export default function Home() {
       <About />
       <Skill />
       <Project />
-      <Github />
       <Contribution />
       <Contact />
       <Footer />

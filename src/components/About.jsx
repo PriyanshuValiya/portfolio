@@ -28,36 +28,34 @@ function About() {
       <motion.h2 className="text-center text-5xl font-Ovo">About me</motion.h2>
 
       <motion.div
-        className="flex w-full flex-col lg:flex-row items-center gap-20 mt-8 mb-20"
+        className="flex w-full flex-col items-center gap-10 mt-8 mb-20"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
       >
-        <motion.div
-          className="w-64 sm:w-80 rounded-3xl max-w-none"
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-        >
-          <Image
-            src={assets.profile_img}
-            alt="user_image"
-            className="w-full rounded-3xl"
-          />
-        </motion.div>
-
-        <div className="flex-1 pt-10">
-          <p className="mb-10 max-w-2xl font-Ovo">
-            Hello! I am a passionate second-year Computer Science student at
-            Charusat University with a strong enthusiasm for learning new
-            technologies and building innovative projects. I actively contribute
-            to open-source projects and enjoy collaborating with like-minded
-            individuals to create impactful solutions. I am always eager to
-            expand my skill set and take on new challenges.
-          </p>
+        <div className="w-full max-w-3xl pt-4">
+          <div className="mb-10 font-Ovo justify-center text-lg leading-relaxed space-y-5">
+            <p>
+              I'm a 2x AWS Certified Full Stack Developer based in India,
+              passionate about building cloud native architect, AI-integrated systems that
+              are production ready by design. I focus on architecting scalable
+              microservices, automating CI/CD pipelines, and deploying reliable
+              workloads on AWS.
+            </p>
+            <p>
+              I enjoy diving deep into system design and backend architecture to
+              ensure performance, reliability, and cost-efficiency at every
+              layer of the stack.
+            </p>
+            <p>
+              Beyond terminal, I actively contribute to open-source communities
+              and enjoy leading engineering efforts end-to-end from initial
+              design through deployment.
+            </p>
+          </div>
 
           <motion.ul
-            className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl"
+            className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
