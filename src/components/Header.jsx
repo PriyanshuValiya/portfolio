@@ -53,9 +53,8 @@ function Header() {
         className="max-w-2xl mx-auto text-lg md:text-xl font-Ovo"
       >
         Production-grade, AI-powered systems on cloud-native infrastructure -
-        RAG architect, microservices on 2x
-        Certified AWS. Passionate about turning complex ideas into scalable
-        products.
+        RAG architect, microservices on 2x Certified AWS. Passionate about
+        turning complex ideas into scalable products.
       </motion.p>
 
       <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
@@ -80,6 +79,24 @@ function Header() {
         <motion.a
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1 }}
+          href="https://assets-priyanshuvaliya.s3.ap-south-1.amazonaws.com/PriyanshuValiya_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 text-lg bg-white dark:text-black"
+        >
+          Resume
+          <Image
+            src={assets.download_icon}
+            alt="download"
+            className="w-4"
+            width={16}
+            height={16}
+          />
+        </motion.a>
+        {/* <motion.a
+          initial={{ y: 30, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.2 }}
           href="/PriyanshuValiya_Resume.pdf"
           download
@@ -93,7 +110,7 @@ function Header() {
             width={16}
             height={16}
           />
-        </motion.a>
+        </motion.a> */}
       </div>
     </div>
   );
