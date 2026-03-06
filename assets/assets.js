@@ -182,6 +182,7 @@ export const projects = [
     ],
     githubUrl: "https://github.com/PriyanshuValiya/AICodeReview",
     prodUrl: "https://coderat.priyanshuvaliya.dev",
+    demoUrl: "https://assets-priyanshuvaliya.s3.ap-south-1.amazonaws.com/Coderat.mp4"
   },
   {
     title: "Vercel Clone",
@@ -198,8 +199,9 @@ export const projects = [
       "Docker",
       "GitHub Webhooks",
     ],
-    githubUrl: "https://github.com/PriyanshuValiya/vercel",
-    prodUrl: "https://www.vercel.priyanshuvaliya.dev",
+    githubUrl: "https://github.com/PriyanshuValiya/vercel-v-2",
+    prodUrl: "https://vercel.priyanshuvaliya.dev",
+    demoUrl: "https://assets-priyanshuvaliya.s3.ap-south-1.amazonaws.com/Vercel.mp4"
   },
   {
     title: "Lesson Planning Portal",
@@ -247,8 +249,8 @@ export const moreProjects = [
       "Docker",
       "GitHub Webhooks",
     ],
-    githubUrl: "https://github.com/PriyanshuValiya/vercel",
-    prodUrl: "https://www.vercel.priyanshuvaliya.dev",
+    githubUrl: "https://github.com/PriyanshuValiya/vercel-v-2",
+    prodUrl: "https://vercel.priyanshuvaliya.dev",
   },
   {
     title: "Lesson Planning Portal",

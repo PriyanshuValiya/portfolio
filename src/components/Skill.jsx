@@ -51,8 +51,20 @@ const skills = [
   {
     name: "Docker",
     logo: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Docker_%28container_engine%29_logo.svg",
-    height: 130,
-    width: 130,
+    height: 150,
+    width: 150,
+  },
+  {
+    name: "Kubernetes",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/3/39/Kubernetes_logo_without_workmark.svg",
+    height: 90,
+    width: 90,
+  },
+  {
+    name: "Terraform",
+    logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0FmSZfsRKTWxBzBlE-eDYyi9o5zpa4HdMRA&s",
+    height: 110,
+    width: 110,
   },
   {
     name: "Nginx",
@@ -72,12 +84,6 @@ const skills = [
     height: 70,
     width: 70,
   },
-  {
-    name: "Terraform",
-    logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0FmSZfsRKTWxBzBlE-eDYyi9o5zpa4HdMRA&s",
-    height: 110,
-    width: 110,
-  },
   // Databases
   {
     name: "PostgreSQL",
@@ -94,8 +100,8 @@ const skills = [
   {
     name: "MongoDB",
     logo: "https://www.svgrepo.com/show/331488/mongodb.svg",
-    height: 70,
-    width: 70,
+    height: 80,
+    width: 80,
   },
   {
     name: "Supabase",

@@ -5,7 +5,7 @@ import { assets, projects } from "../../assets/assets";
 import Image from "next/image";
 import { useTheme } from "../context/theme";
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, Github, Video } from "lucide-react";
 
 function Project() {
   const { theme } = useTheme();
@@ -42,7 +42,6 @@ function Project() {
             key={idx}
             whileInView={{ scale: 1.05 }}
           >
-            {/* Unified Aspect Ratio Container */}
             <div className="relative aspect-video overflow-hidden rounded-lg">
               <Image
                 src={project.image}
@@ -75,6 +74,15 @@ function Project() {
                       className="hover:text-black dark:hover:text-white transition-colors"
                     >
                       <ExternalLink size={20} />
+                    </a>
+                  )}
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      className="hover:text-black dark:hover:text-white transition-colors"
+                    >
+                      <Video size={20} />
                     </a>
                   )}
                 </div>
