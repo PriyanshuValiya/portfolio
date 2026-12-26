@@ -12,8 +12,17 @@ function Projects() {
     <div>
       <Navbar />
 
+      <h1 className="text-center text-4xl sm:text-5xl font-Ovo mt-32">
+        More Projects
+      </h1>
+      <p className="text-center mt-2 px-6">
+        Earlier full-stack and open-source work.{" "}
+        <a href="/#projects" className="underline underline-offset-4">
+          Back to featured Cloud/DevOps projects
+        </a>
+      </p>
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mt-32 mb-8 px-10"
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mt-10 mb-8 px-6 sm:px-10"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}

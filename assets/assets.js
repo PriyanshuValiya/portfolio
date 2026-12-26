@@ -163,111 +163,83 @@ export const infoList = [
   },
 ];
 
+// Featured Cloud/DevOps projects. Every claim traces to the resumes.
 export const projects = [
   {
-    title: "CodeRat",
-    description:
-      "AI-powered GitHub pull request reviewer with RAG-based code analysis, AST-level parsing, and automated review workflows — reducing manual review time by 60%.",
-    image: assets.coderat,
-    alt: "CodeRat",
-    tech: [
-      "Next.js",
-      "PostgreSQL",
-      "Prisma",
-      "Inngest",
-      "Pinecone",
-      "Docker",
-      "AWS EC2",
-      "Nginx",
-    ],
-    githubUrl: "https://github.com/PriyanshuValiya/AICodeReview",
-    prodUrl: "https://coderat.priyanshuvaliya.dev",
-    demoUrl: "https://assets-priyanshuvaliya.s3.ap-south-1.amazonaws.com/Coderat.mp4"
-  },
-  {
     title: "Vercel Clone",
-    description:
-      "Self-hosted cloud-native CI/CD deployment platform on AWS supporting one-click GitHub deployments — cutting setup time from 30 minutes to under 2 minutes.",
+    subtitle: "Self-hosted CI/CD deployment platform",
+    date: "Jun – Jul 2025",
     image: assets.vercel,
-    alt: "Vercel",
+    problem:
+      "Deploying React and Node.js apps took hours of manual server, SSL and DNS setup.",
+    built: [
+      "Built 4 services (server, runner, upload, proxy) on a Terraform-provisioned KIND Kubernetes cluster with a Redis build queue.",
+      "Automated EC2 spin-up, cluster creation, ingress-nginx, K8s secrets and all service rollouts with a single deploy.sh.",
+      "Generated per-project Nginx configs with Cloudflare origin certificates, routing wildcard subdomains to the right container or S3 bucket.",
+      "Triggered redeploys from GitHub webhooks, streaming build logs to Supabase and emailing results via Resend.",
+    ],
+    result:
+      "Environment setup cut from manual hours to under 10 minutes; release feedback loop under 5 minutes; zero manual DNS configuration.",
     tech: [
-      "Node.js",
-      "Express.js",
-      "Next.js",
       "AWS EC2",
       "Amazon S3",
+      "Terraform",
+      "Kubernetes (KIND)",
       "Docker",
+      "Nginx",
+      "Bash",
+      "Redis",
+      "Cloudflare",
       "GitHub Webhooks",
+      "Supabase",
+      "Node.js",
     ],
     githubUrl: "https://github.com/PriyanshuValiya/vercel-v-2",
     prodUrl: "https://vercel.priyanshuvaliya.dev",
-    demoUrl: "https://assets-priyanshuvaliya.s3.ap-south-1.amazonaws.com/Vercel.mp4"
+    demoUrl:
+      "https://assets-priyanshuvaliya.s3.ap-south-1.amazonaws.com/Vercel.mp4",
   },
   {
-    title: "Lesson Planning Portal",
-    description:
-      "Role-based lesson planning portal serving 100+ faculty members, with dashboards across 3 user roles and end-to-end automation of semester-wise unit and CIE planning — reducing manual effort by 40%.",
-    image: assets.lesson_portal,
-    alt: "Lesson Planning Portal",
-    tech: ["React.js", "Node.js", "MySQL", "RBAC"],
-    githubUrl: "https://github.com/PriyanshuValiya/lesson-planning-application",
+    title: "CodeRat",
+    subtitle: "AI-powered pull request review platform",
+    date: "Dec 2025",
+    image: assets.coderat,
+    problem:
+      "Manual pull request review was slow, and the service had to absorb concurrent GitHub webhook events.",
+    built: [
+      "Provisioned 2 EC2 instances in private VPC subnets with least-privilege IAM using Terraform.",
+      "Deployed Dockerised microservices behind an Nginx reverse proxy, processing concurrent GitHub webhooks with zero message loss.",
+      "Engineered an event-driven RAG pipeline (Inngest, Pinecone, Gemini Flash) with AST-level PR parsing.",
+    ],
+    result:
+      "Manual code review time cut by 60%; environment setup reduced from manual hours to a single terraform apply.",
+    tech: [
+      "AWS EC2",
+      "VPC",
+      "IAM",
+      "Terraform",
+      "Docker",
+      "Nginx",
+      "Cloudflare",
+      "Inngest",
+      "PostgreSQL",
+      "Pinecone",
+      "Gemini Flash",
+    ],
+    githubUrl: "https://github.com/PriyanshuValiya/AICodeReview",
+    prodUrl: "https://coderat.priyanshuvaliya.dev",
+    demoUrl:
+      "https://assets-priyanshuvaliya.s3.ap-south-1.amazonaws.com/Coderat.mp4",
   },
 ];
 
+// Older side projects shown on /projects (not on the resumes).
 export const moreProjects = [
-    {
-    title: "CodeRat",
-    description:
-      "AI-powered GitHub pull request reviewer with RAG-based code analysis, AST-level parsing, and automated review workflows — reducing manual review time by 60%.",
-    image: assets.coderat,
-    alt: "CodeRat",
-    tech: [
-      "Next.js",
-      "PostgreSQL",
-      "Prisma",
-      "Inngest",
-      "Pinecone",
-      "Docker",
-      "AWS EC2",
-      "Nginx",
-    ],
-    githubUrl: "https://github.com/PriyanshuValiya/AICodeReview",
-    prodUrl: "https://coderat.priyanshuvaliya.dev",
-  },
-  {
-    title: "Vercel Clone",
-    description:
-      "Self-hosted cloud-native CI/CD deployment platform on AWS supporting one-click GitHub deployments — cutting setup time from 30 minutes to under 2 minutes.",
-    image: assets.vercel,
-    alt: "Vercel",
-    tech: [
-      "Node.js",
-      "Express.js",
-      "Next.js",
-      "AWS EC2",
-      "Amazon S3",
-      "Docker",
-      "GitHub Webhooks",
-    ],
-    githubUrl: "https://github.com/PriyanshuValiya/vercel-v-2",
-    prodUrl: "https://vercel.priyanshuvaliya.dev",
-  },
-  {
-    title: "Lesson Planning Portal",
-    description:
-      "Role-based lesson planning portal serving 100+ faculty members, with dashboards across 3 user roles and end-to-end automation of semester-wise unit and CIE planning — reducing manual effort by 40%.",
-    image: assets.lesson_portal,
-    alt: "Lesson Planning Portal",
-    tech: ["React.js", "Node.js", "MySQL", "RBAC"],
-    githubUrl:
-      "https://github.com/PriyanshuValiya/lesson-planning-application",
-  },
   {
     title: "CodeHire",
-    description: "AI-Powered mock interview taker plateform",
+    description: "AI-powered mock interview platform",
     image: assets.code_hire_tech,
     tech: ["Next.js", "Node", "Express", "MongoDB"],
-    prodUrl: "https://code-hire.priyanshuvaliya.me",
     githubUrl: "https://github.com/PriyanshuValiya/CodeHire",
     feats: [
       "Includes Technical, Behavioral, and Aptitude rounds",
@@ -304,7 +276,7 @@ export const moreProjects = [
   },
   {
     title: "Youtube Clone",
-    description: "AI based online website generator",
+    description: "YouTube feed clone powered by the YouTube API",
     image: assets.youtube,
     tech: ["Next.js", "Supabase", "Tailwind", "Gemini API"],
     prodUrl: "https://youtube-clone-swart-eight.vercel.app",
@@ -317,7 +289,7 @@ export const moreProjects = [
   },
   {
     title: "ShopCart",
-    description: "E-Commerce Plateform",
+    description: "E-commerce platform",
     image: assets.shopcart,
     tech: ["React", "Material UI"],
     prodUrl: "https://priyanshuvaliya-shopcart.onrender.com",

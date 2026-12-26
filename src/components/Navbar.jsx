@@ -8,7 +8,7 @@ function Navbar() {
   const sideMenuRef = useRef();
   const [visible, setVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
 
   const openMenu = () => {
     sideMenuRef.current.style.transform = "translateX(-16rem)";
@@ -46,49 +46,44 @@ function Navbar() {
     >
       <div>
         <a href="/">
+          {/* Icons below are CSS-switched: theme state isn't known during SSR */}
           <Image
-            src={theme === "dark" ? assets.logo : assets.logo}
-            alt="logo"
-            className="w-40 cursor-pointer mr-14"
+            src={assets.logo}
+            alt="Priyanshu Valiya"
+            className="w-32 sm:w-40 cursor-pointer mr-4 sm:mr-14 dark:invert"
           />
         </a>
       </div>
       <div className="flex gap-x-5">
         <ul className="hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3">
           <li>
-            <a className="font-Outfit text-lg" href="/">
-              Home
+            <a className="font-Outfit text-lg" href="/#skills">
+              Skills
             </a>
           </li>
           <li>
-            <a className="font-Outfit text-lg" href="#about">
-              About
-            </a>
-          </li>
-          <li>
-            <a className="font-Outfit text-lg" href="#project">
+            <a className="font-Outfit text-lg" href="/#projects">
               Projects
             </a>
           </li>
           <li>
-            <a className="font-Outfit text-lg" href="#contact">
+            <a className="font-Outfit text-lg" href="/#experience">
+              Experience
+            </a>
+          </li>
+          <li>
+            <a className="font-Outfit text-lg" href="/#contact">
               Contact
             </a>
           </li>
         </ul>
-        <button onClick={toggleTheme}>
-          <Image
-            src={theme === "dark" ? assets.sun_icon : assets.moon_icon}
-            alt={theme === "dark" ? "Light" : "Dark"}
-            className="w-5"
-          />
+        <button onClick={toggleTheme} aria-label="Toggle theme">
+          <Image src={assets.moon_icon} alt="" className="w-5 dark:hidden" />
+          <Image src={assets.sun_icon} alt="" className="w-5 hidden dark:block" />
         </button>
-        <button className="block md:hidden ml-3" onClick={openMenu}>
-          <Image
-            src={theme === "dark" ? assets.menu_white : assets.menu_black}
-            alt="menu"
-            className="w-5"
-          />
+        <button className="block md:hidden ml-3" onClick={openMenu} aria-label="Open menu">
+          <Image src={assets.menu_black} alt="" className="w-5 dark:hidden" />
+          <Image src={assets.menu_white} alt="" className="w-5 hidden dark:block" />
         </button>
       </div>
 
@@ -97,37 +92,26 @@ function Navbar() {
         className="flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500 dark:bg-darkHover dark:text-white"
       >
         <div className="absolute right-6 top-6" onClick={closeMenu}>
-          <Image
-            src={theme === "dark" ? assets.close_white : assets.close_black}
-            alt="close"
-            className="w-5 cursor-pointer"
-          />
+          <Image src={assets.close_black} alt="Close menu" className="w-5 cursor-pointer dark:hidden" />
+          <Image src={assets.close_white} alt="Close menu" className="w-5 cursor-pointer hidden dark:block" />
         </div>
         <li>
-          <a className="font-Outfit text-lg" href="#home" onClick={closeMenu}>
-            Home
+          <a className="font-Outfit text-lg" href="/#skills" onClick={closeMenu}>
+            Skills
           </a>
         </li>
         <li>
-          <a className="font-Outfit text-lg" href="#about" onClick={closeMenu}>
-            About
-          </a>
-        </li>
-        <li>
-          <a
-            className="font-Outfit text-lg"
-            href="#project"
-            onClick={closeMenu}
-          >
+          <a className="font-Outfit text-lg" href="/#projects" onClick={closeMenu}>
             Projects
           </a>
         </li>
         <li>
-          <a
-            className="font-Outfit text-lg"
-            href="#contact"
-            onClick={closeMenu}
-          >
+          <a className="font-Outfit text-lg" href="/#experience" onClick={closeMenu}>
+            Experience
+          </a>
+        </li>
+        <li>
+          <a className="font-Outfit text-lg" href="/#contact" onClick={closeMenu}>
             Contact
           </a>
         </li>

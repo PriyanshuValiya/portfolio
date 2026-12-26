@@ -44,7 +44,7 @@ function Contact() {
   return (
     <motion.div
       id="contact"
-      className="w-full px-[12%] pb-10 scroll-mt-20"
+      className="w-full px-[6%] sm:px-[12%] pb-10 scroll-mt-20"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1 }}
@@ -58,7 +58,7 @@ function Contact() {
         Connect with me
       </motion.h4>
       <motion.h2
-        className="text-center text-5xl font-Ovo"
+        className="text-center text-4xl sm:text-5xl font-Ovo"
         initial={{ y: -20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.5 }}
@@ -71,8 +71,11 @@ function Contact() {
         whileInView={{ opacity: 1 }}
         transition={{ delay: 0.7, duration: 0.5 }}
       >
-        I'd love to hear from you! If you have any questions, comments, or
-        feedback, please use the form below.
+        Open to Cloud, DevOps and SRE fresher roles. Email me at{" "}
+        <a href="mailto:hello@priyanshuvaliya.dev" className="underline underline-offset-4">
+          hello@priyanshuvaliya.dev
+        </a>{" "}
+        or use the form below.
       </motion.p>
 
       <motion.form

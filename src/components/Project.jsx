@@ -7,124 +7,126 @@ import { useTheme } from "../context/theme";
 import { motion } from "framer-motion";
 import { ExternalLink, Github, Video } from "lucide-react";
 
+const linkCls =
+  "flex items-center gap-1.5 border border-gray-500 rounded-full px-3 py-1 text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors";
+
 function Project() {
   const { theme } = useTheme();
 
   return (
     <motion.div
-      id="project"
-      className="w-full px-[10%] pt-10 pb-10 scroll-mt-20"
+      id="projects"
+      className="w-full px-[6%] sm:px-[10%] pt-10 pb-10 scroll-mt-20"
       initial={{ opacity: 0, y: -20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.3 }}
     >
-      <motion.h4
-        className="text-center mb-2 text-lg font-Ovo text-gray-600 dark:text-gray-300"
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-      >
+      <h4 className="text-center mb-2 text-lg font-Ovo text-gray-600 dark:text-gray-300">
         My Work
-      </motion.h4>
-      <motion.h2 className="text-center text-5xl font-Ovo text-gray-800 dark:text-white">
+      </h4>
+      <h2 className="text-center text-4xl sm:text-5xl font-Ovo text-gray-800 dark:text-white">
         Featured Projects
-      </motion.h2>
+      </h2>
 
-      <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mt-8 mb-16"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-      >
-        {projects.map((project, idx) => (
-          <motion.div
-            className="border-[0.5px] border-gray-400 rounded-xl p-0.5 hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50 overflow-hidden flex flex-col h-full"
-            key={idx}
-            whileInView={{ scale: 1.05 }}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10 mb-12">
+        {projects.map((project) => (
+          <div
+            key={project.title}
+            className="border-[0.5px] border-gray-400 rounded-xl p-0.5 dark:border-white overflow-hidden flex flex-col"
           >
             <div className="relative aspect-video overflow-hidden rounded-lg">
               <Image
                 src={project.image}
-                alt={project.alt || project.title}
-                className="hover:scale-105 duration-200 object-cover"
+                alt={project.title}
+                className="object-cover"
                 fill
-                sizes="(max-width: 768px) 100vw, 33vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
 
-            <div className="p-4 flex flex-col flex-grow">
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="text-black dark:text-white text-xl font-semibold font-Ovo">
-                  {project.title}
-                </h3>
-                <div className="flex gap-x-3 text-gray-600 dark:text-gray-300">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      className="hover:text-black dark:hover:text-white transition-colors"
-                    >
-                      <Github size={20} />
-                    </a>
-                  )}
-                  {project.prodUrl && (
-                    <a
-                      href={project.prodUrl}
-                      target="_blank"
-                      className="hover:text-black dark:hover:text-white transition-colors"
-                    >
-                      <ExternalLink size={20} />
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      className="hover:text-black dark:hover:text-white transition-colors"
-                    >
-                      <Video size={20} />
-                    </a>
-                  )}
+            <div className="p-5 flex flex-col flex-grow gap-3 leading-6">
+              <div>
+                <div className="flex flex-wrap justify-between items-baseline gap-x-3">
+                  <h3 className="text-black dark:text-white text-2xl font-semibold font-Ovo">
+                    {project.title}
+                  </h3>
+                  <span className="text-sm text-gray-500 dark:text-gray-400">
+                    {project.date}
+                  </span>
                 </div>
+                <p className="text-gray-600 dark:text-gray-300">
+                  {project.subtitle}
+                </p>
               </div>
-              <p className="text-gray-700 dark:text-white text-sm line-clamp-2">
-                {project.description}
+
+              <p className="text-sm text-gray-700 dark:text-gray-200">
+                <span className="font-semibold">Problem: </span>
+                {project.problem}
               </p>
 
-              <div className="flex flex-wrap gap-1 mt-auto pt-4">
-                {project.tech.map((ele, idx) => (
-                  <p
-                    key={idx}
-                    className="border border-black dark:border-white rounded-xl py-1 px-2 text-xs"
+              <div className="text-sm text-gray-700 dark:text-gray-200">
+                <p className="font-semibold mb-1">What I built:</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  {project.built.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="text-sm rounded-lg bg-gray-100 dark:bg-darkHover px-3 py-2">
+                <span className="font-semibold">Result: </span>
+                {project.result}
+              </p>
+
+              <div className="flex flex-wrap gap-1 mt-auto pt-2">
+                {project.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="border border-black dark:border-white rounded-xl py-0.5 px-2 text-xs"
                   >
-                    {ele}
-                  </p>
+                    {t}
+                  </span>
                 ))}
               </div>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
 
-      <div className="flex justify-center w-[100%] mb-20">
-        <motion.a
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+              <div className="flex flex-wrap gap-2 pt-2">
+                {project.githubUrl && (
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                    <Github size={16} /> Code
+                  </a>
+                )}
+                {project.prodUrl && (
+                  <a href={project.prodUrl} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                    <ExternalLink size={16} /> Live
+                  </a>
+                )}
+                {project.demoUrl && (
+                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                    <Video size={16} /> Demo video
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex justify-center mb-20">
+        <a
           href="/projects"
-          className="px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 text-lg bg-white dark:text-black mx-auto"
+          className="px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 text-lg bg-white dark:text-black"
         >
-          Show more
+          More projects
           <Image
             src={
               theme === "dark" ? assets.right_arrow_bold : assets.right_arrow
             }
-            alt="right_arrow"
+            alt=""
             className="w-4"
             width={16}
             height={16}
           />
-        </motion.a>
+        </a>
       </div>
     </motion.div>
   );
